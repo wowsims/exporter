@@ -81,6 +81,8 @@ into the provided box and click "Import"
     ["Credits go to %s"] = true,
     ["WARNING: Sim does not support your game version! Supported versions are:"] = true,
     ["Exported %d items from bags."] = true,
+    ["Exported %d items from bags and bank."] = true,
+    ["Open your bank first to include bank items."] = true,
     ["Auto-save enabled."] = true,
     ["Auto-save disabled."] = true,
     ["Auto-save messages enabled."] = true,
