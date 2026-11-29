@@ -116,6 +116,26 @@ function UI:CreateMainWindow(classIsSupported, simLink, cnSimLink)
                 BETA_LINK)
         end
 
+        -- WoW Forever: the companion addon WoWSims Gear Sync (gear sets, gear from the site back
+        -- into the game). It's optional; with it loaded, a button opens it, otherwise a short note.
+        if Env.IS_FOREVER then
+            local gearSync = _G.WowSimsGearSync
+            if type(gearSync) == "table" and type(gearSync.Open) == "function" then
+                local gearSyncButton = AceGUI:Create("Button")
+                gearSyncButton:SetText(L["Open WoWSims Gear Sync"])
+                gearSyncButton:SetWidth(300)
+                gearSyncButton:SetCallback("OnClick", function()
+                    pcall(gearSync.Open)
+                end)
+                container:AddChild(gearSyncButton)
+            else
+                local note = AceGUI:Create("Label")
+                note:SetText("|cff9d9d9d" .. L["Companion addon: WoWSims Gear Sync brings the gear you plan on the site back into the game (gear sets, equip, what you still need)."] .. "|r\n ")
+                note:SetFullWidth(true)
+                container:AddChild(note)
+            end
+        end
+
         local button = AceGUI:Create("Button")
         button:SetText(L["Generate Data (Equipped Only)"])
         button:SetWidth(300)
