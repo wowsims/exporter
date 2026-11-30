@@ -232,6 +232,46 @@ function WowSimsExporter:CreateWindow(generate, isInspect)
     if generate then Env.UI:SetOutput(GenerateOutput(character, isInspect)) end
 end
 
+-- Slot order of an export's gear (the same as ExportStructures/EquipmentSpec.lua).
+local gearSlots = {
+    INVSLOT_HEAD, INVSLOT_NECK, INVSLOT_SHOULDER, INVSLOT_BACK, INVSLOT_CHEST, INVSLOT_WRIST,
+    INVSLOT_HAND, INVSLOT_WAIST, INVSLOT_LEGS, INVSLOT_FEET, INVSLOT_FINGER1, INVSLOT_FINGER2,
+    INVSLOT_TRINKET1, INVSLOT_TRINKET2, INVSLOT_MAINHAND, INVSLOT_OFFHAND, INVSLOT_RANGED,
+}
+
+---Open the window with an export of your character wearing other gear, without equipping anything:
+---talents, professions and the rest are yours, the gear is the given set. WoWSims Gear Sync uses this
+---for its Export button. Not saved to the saved characters (it isn't what you wear).
+---@param items table<integer, table> [slotId] = { id, enchant, gems = { ... }, link }
+---@return boolean ok false when your class isn't supported
+function WowSimsExporter:ExportGear(items)
+    local character = Env.CreateCharacter()
+    local simPath = character:SetUnit("player")
+    local classIsSupported = table.contains(Env.Flavor.classes, character.class)
+    Env.UI:CreateMainWindow(classIsSupported, Env.Flavor.prelink .. simPath, Env.Flavor.cnPrelink and Env.Flavor.cnPrelink .. simPath)
+    if not classIsSupported then return false end
+    character:FillForExport(false)
+    local gear = Env.CreateEquipmentSpec()
+    for itemIndex, slotId in ipairs(gearSlots) do
+        local item = items and items[slotId]
+        local id = item and tonumber(item.id)
+        if id then
+            -- The item's own link when there is one (it carries everything), else one made from the numbers.
+            local link = type(item.link) == "string" and item.link:find("item:") and item.link
+            if not link then
+                local gems = item.gems or {}
+                link = ("item:%d:%d:%d:%d:%d:%d"):format(id, tonumber(item.enchant) or 0, gems[1] or 0, gems[2] or 0, gems[3] or 0, gems[4] or 0)
+            end
+            local itemSpec = Env.CreateItemSpec()
+            itemSpec:FillFromItemLink(link)
+            gear.items[itemIndex] = itemSpec
+        end
+    end
+    character.gear = gear
+    Env.UI:SetOutput(Env.JSONEncode(character))
+    return true
+end
+
 Env.UI:SetOutputGenerator(function()
     local character = Env.CreateCharacter()
     character:SetUnit("player")
