@@ -111,13 +111,19 @@ function UI:CreateMainWindow(classIsSupported, simLink, cnSimLink)
         if Env.IS_FOREVER then
             local gearSync = _G.WowSimsGearSync
             if type(gearSync) == "table" and type(gearSync.Open) == "function" then
-                local gearSyncButton = AceGUI:Create("Button")
-                gearSyncButton:SetText(L["Open WoWSims Gear Sync"])
-                gearSyncButton:SetWidth(300)
-                gearSyncButton:SetCallback("OnClick", function()
+                -- A small text link, not a big button: it's an extra, not part of exporting.
+                local gearSyncLink = AceGUI:Create("InteractiveLabel")
+                local function Paint(color)
+                    gearSyncLink:SetText("|cff" .. color .. L["Open WoWSims Gear Sync"] .. "|r\r\n")
+                end
+                Paint("9d9d9d")
+                gearSyncLink:SetFullWidth(true)
+                gearSyncLink:SetCallback("OnEnter", function() Paint("66b3ff") end)
+                gearSyncLink:SetCallback("OnLeave", function() Paint("9d9d9d") end)
+                gearSyncLink:SetCallback("OnClick", function()
                     pcall(gearSync.Open)
                 end)
-                container:AddChild(gearSyncButton)
+                container:AddChild(gearSyncLink)
             else
                 local note = AceGUI:Create("Label")
                 note:SetText("|cff9d9d9d" .. L["Companion addon: WoWSims Gear Sync brings the gear you plan on the site back into the game (gear sets, equip, what you still need)."] .. "|r\n ")
