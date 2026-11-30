@@ -17,6 +17,9 @@ into the provided box and click "Import"
 
 ]],
     ["Click to copy: %s"] = true,
+    ["About"] = true,
+    ["WoWSims Gear Sync"] = true,
+    ["Not installed. It's optional: the exporter works the same without it."] = true,
     ["Open WoWSims Gear Sync"] = true,
     ["Companion addon: WoWSims Gear Sync brings the gear you plan on the site back into the game (gear sets, equip, what you still need)."] = true,
     ["International site - click to copy: %s"] = true,

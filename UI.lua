@@ -61,10 +61,15 @@ function UI:CreateMainWindow(classIsSupported, simLink, cnSimLink)
     tabGroup:SetFullWidth(true)
     tabGroup:SetFullHeight(true)
     tabGroup:SetLayout("Flow")
-    tabGroup:SetTabs({
+    local tabs = {
         { text = L["Main"], value = "main" },
         { text = L["Saved Data"], value = "saveddata" },
-    })
+    }
+    -- WoW Forever: an About tab that tells about the companion addon WoWSims Gear Sync.
+    if Env.IS_FOREVER then
+        table.insert(tabs, { text = L["About"], value = "about" })
+    end
+    tabGroup:SetTabs(tabs)
 
     local function CreateMainTab(container)
         local icon = AceGUI:Create("Icon")
@@ -104,32 +109,6 @@ function UI:CreateMainWindow(classIsSupported, simLink, cnSimLink)
             AddLinkLabel(L["China site - click to copy: %s"]:format(cnSimLink), cnSimLink)
         elseif simLink then
             AddLinkLabel(L["Click to copy: %s"]:format(simLink), simLink)
-        end
-
-        -- WoW Forever: the companion addon WoWSims Gear Sync (gear sets, gear from the site back
-        -- into the game). It's optional; with it loaded, a button opens it, otherwise a short note.
-        if Env.IS_FOREVER then
-            local gearSync = _G.WowSimsGearSync
-            if type(gearSync) == "table" and type(gearSync.Open) == "function" then
-                -- A small text link, not a big button: it's an extra, not part of exporting.
-                local gearSyncLink = AceGUI:Create("InteractiveLabel")
-                local function Paint(color)
-                    gearSyncLink:SetText("|cff" .. color .. L["Open WoWSims Gear Sync"] .. "|r\r\n")
-                end
-                Paint("9d9d9d")
-                gearSyncLink:SetFullWidth(true)
-                gearSyncLink:SetCallback("OnEnter", function() Paint("66b3ff") end)
-                gearSyncLink:SetCallback("OnLeave", function() Paint("9d9d9d") end)
-                gearSyncLink:SetCallback("OnClick", function()
-                    pcall(gearSync.Open)
-                end)
-                container:AddChild(gearSyncLink)
-            else
-                local note = AceGUI:Create("Label")
-                note:SetText("|cff9d9d9d" .. L["Companion addon: WoWSims Gear Sync brings the gear you plan on the site back into the game (gear sets, equip, what you still need)."] .. "|r\n ")
-                note:SetFullWidth(true)
-                container:AddChild(note)
-            end
         end
 
         local button = AceGUI:Create("Button")
@@ -264,12 +243,45 @@ function UI:CreateMainWindow(classIsSupported, simLink, cnSimLink)
         RefreshSavedCharsList()
     end
 
+    -- About (WoW Forever): the companion addon WoWSims Gear Sync. It's optional; with it
+    -- loaded, a button opens it, otherwise the text says what it does.
+    local function CreateAboutTab(container)
+        local heading = AceGUI:Create("Label")
+        heading:SetText(L["WoWSims Gear Sync"])
+        heading:SetFontObject(GameFontNormalLarge)
+        heading:SetFullWidth(true)
+        container:AddChild(heading)
+
+        local text = AceGUI:Create("Label")
+        text:SetText(L["Companion addon: WoWSims Gear Sync brings the gear you plan on the site back into the game (gear sets, equip, what you still need)."] .. "\n ")
+        text:SetFullWidth(true)
+        container:AddChild(text)
+
+        local gearSync = _G.WowSimsGearSync
+        if type(gearSync) == "table" and type(gearSync.Open) == "function" then
+            local open = AceGUI:Create("Button")
+            open:SetText(L["Open WoWSims Gear Sync"])
+            open:SetWidth(220)
+            open:SetCallback("OnClick", function()
+                pcall(gearSync.Open)
+            end)
+            container:AddChild(open)
+        else
+            local note = AceGUI:Create("Label")
+            note:SetText("|cff9d9d9d" .. L["Not installed. It's optional: the exporter works the same without it."] .. "|r")
+            note:SetFullWidth(true)
+            container:AddChild(note)
+        end
+    end
+
     tabGroup:SetCallback("OnGroupSelected", function(self, event, group)
         self:ReleaseChildren()
         if group == "main" then
             CreateMainTab(self)
         elseif group == "saveddata" then
             CreateSavedDataTab(self)
+        elseif group == "about" then
+            CreateAboutTab(self)
         end
     end)
 
