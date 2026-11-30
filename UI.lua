@@ -243,20 +243,65 @@ function UI:CreateMainWindow(classIsSupported, simLink, cnSimLink)
         RefreshSavedCharsList()
     end
 
-    -- About (WoW Forever): the companion addon WoWSims Gear Sync. It's optional; with it
-    -- loaded, a button opens it, otherwise the text says what it does.
+    -- About (WoW Forever): what the exporter is, links (click to copy), commands, credits,
+    -- and the optional companion addon WoWSims Gear Sync (a button opens it when it's loaded).
+    local ABOUT_LINKS = {
+        { label = L["The simulator"], url = simLink or "https://www.wowsims.com" },
+        { label = L["Source code and bug reports (GitHub)"], url = "https://github.com/wowsims/exporter" },
+        { label = L["Chat with us (WowSims Discord)"], url = "https://discord.gg/N9ZgAMXQ3p" },
+    }
+
     local function CreateAboutTab(container)
-        local heading = AceGUI:Create("Label")
-        heading:SetText(L["WoWSims Gear Sync"])
-        heading:SetFontObject(GameFontNormalLarge)
-        heading:SetFullWidth(true)
-        container:AddChild(heading)
+        local scroll = AceGUI:Create("ScrollFrame")
+        scroll:SetFullWidth(true)
+        scroll:SetFullHeight(true)
+        scroll:SetLayout("Flow")
+        container:AddChild(scroll)
 
-        local text = AceGUI:Create("Label")
-        text:SetText(L["Companion addon: WoWSims Gear Sync brings the gear you plan on the site back into the game (gear sets, equip, what you still need)."] .. "\n ")
-        text:SetFullWidth(true)
-        container:AddChild(text)
+        local function Heading(text)
+            local label = AceGUI:Create("Label")
+            label:SetText("\n" .. text)
+            label:SetFontObject(GameFontNormalLarge)
+            label:SetFullWidth(true)
+            scroll:AddChild(label)
+        end
+        local function Text(text)
+            local label = AceGUI:Create("Label")
+            label:SetText(text)
+            label:SetFullWidth(true)
+            scroll:AddChild(label)
+        end
 
+        local icon = AceGUI:Create("Icon")
+        icon:SetImage("Interface\\AddOns\\wowsimsexporter\\Skins\\wowsims.tga")
+        icon:SetImageSize(32, 32)
+        icon:SetWidth(44)
+        scroll:AddChild(icon)
+        local title = AceGUI:Create("Label")
+        title:SetText("WowSimsExporter " .. tostring(Env.VERSION))
+        title:SetFontObject(GameFontNormalLarge)
+        title:SetWidth(360)
+        scroll:AddChild(title)
+        Text(L["Exports your character so you can sim it on wowsims.com."])
+
+        Heading(L["Links"])
+        Text("|cff9d9d9d" .. L["Click a link to copy it."] .. "|r")
+        for _, link in ipairs(ABOUT_LINKS) do
+            local label = AceGUI:Create("InteractiveLabel")
+            label:SetText("|cff00ccff" .. link.label .. "|r  |cff9d9d9d" .. link.url .. "|r")
+            label:SetFullWidth(true)
+            label:SetCallback("OnClick", function() CreateCopyDialog(link.url) end)
+            scroll:AddChild(label)
+        end
+
+        Heading(L["Commands"])
+        Text(L["/wse - Open window"] .. "\n" .. L["/wse export - Export character (auto-saves)"] .. "\n" .. L["/wse options - Open settings"])
+
+        Heading(L["Made by"])
+        Text(tostring(Env.AUTHORS or ""))
+
+        Heading(L["WoWSims Gear Sync"])
+        Text(L["Companion addon: WoWSims Gear Sync brings the gear you plan on the site back into the game (gear sets, equip, what you still need)."])
         local gearSync = _G.WowSimsGearSync
         if type(gearSync) == "table" and type(gearSync.Open) == "function" then
             local open = AceGUI:Create("Button")
@@ -265,12 +310,9 @@ function UI:CreateMainWindow(classIsSupported, simLink, cnSimLink)
             open:SetCallback("OnClick", function()
                 pcall(gearSync.Open)
             end)
-            container:AddChild(open)
+            scroll:AddChild(open)
         else
-            local note = AceGUI:Create("Label")
-            note:SetText("|cff9d9d9d" .. L["Not installed. It's optional: the exporter works the same without it."] .. "|r")
-            note:SetFullWidth(true)
-            container:AddChild(note)
+            Text("|cff9d9d9d" .. L["Not installed. It's optional: the exporter works the same without it."] .. "|r")
         end
     end
 
