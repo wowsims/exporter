@@ -102,7 +102,7 @@
   },
   "id": "Player-1-00000001",
   "level": 60,
-  "name": "Tester",
+  "name": "Tester TestRealm",
   "professions": [
     {
       "level": 300,
@@ -206,7 +206,7 @@
   },
   "id": "Player-1-00000001",
   "level": 60,
-  "name": "Tester",
+  "name": "Tester TestRealm",
   "professions": [
     {
       "level": 300,
@@ -294,7 +294,7 @@
   },
   "id": "Player-1-00000001",
   "level": 60,
-  "name": "Tester",
+  "name": "Tester TestRealm",
   "professions": [
     {
       "level": 300,
