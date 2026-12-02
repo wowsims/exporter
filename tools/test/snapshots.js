@@ -114,7 +114,9 @@ for (const [flavor, gameType] of Object.entries(FLAVORS)) {
 		console.log(`wrote ${path.relative(ROOT, file)}`);
 		continue;
 	}
-	const expected = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+	// Line endings don't count (a Windows checkout turns the snapshots into CRLF).
+	const expected = (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '').replace(/\r\n/g, '\n');
+	actual = actual.replace(/\r\n/g, '\n');
 	if (expected === actual) {
 		console.log(`ok   ${flavor}`);
 	} else {

@@ -242,15 +242,25 @@ local gearSlots = {
 ---Open the window with an export of your character wearing other gear, without equipping anything:
 ---talents, professions and the rest are yours, the gear is the given set. WoWSims Gear Sync uses this
 ---for its Export button. Not saved to the saved characters (it isn't what you wear).
+---With info, the export is that character instead of you (someone else's shared set, or a plan):
+---only the fields given replace yours. See CharacterMeta:ApplyInfo.
 ---@param items table<integer, table> [slotId] = { id, enchant, gems = { ... }, link }
+---@param info table|nil { name ("Name-Realm"), realm, level, race (ID or file name), faction, talents, professions }
 ---@return boolean ok false when your class isn't supported
-function WowSimsExporter:ExportGear(items)
+function WowSimsExporter:ExportGear(items, info)
     local character = Env.CreateCharacter()
     local simPath = character:SetUnit("player")
     local classIsSupported = table.contains(Env.Flavor.classes, character.class)
+    if classIsSupported then
+        character:FillForExport(false)
+        character:ApplyInfo(info)
+        if info and info.talents then
+            local _, path = Env.GetSpecFromTalents(character.class, character.talents)
+            if path ~= "" then simPath = path end
+        end
+    end
     Env.UI:CreateMainWindow(classIsSupported, Env.Flavor.prelink .. simPath, Env.Flavor.cnPrelink and Env.Flavor.cnPrelink .. simPath)
     if not classIsSupported then return false end
-    character:FillForExport(false)
     local gear = Env.CreateEquipmentSpec()
     for itemIndex, slotId in ipairs(gearSlots) do
         local item = items and items[slotId]
