@@ -136,12 +136,17 @@ function CharacterMeta:ApplyInfo(info)
         if spec ~= "" then self.spec = spec end
     end
     if type(info.professions) == "table" then
+        -- A name with no level (plans from wowsims.com only have names) keeps the level this
+        -- character has in it, so your own sets don't export your professions at 0.
+        local known = {}
+        for _, profession in ipairs(self.professions or {}) do known[profession.name] = profession.level end
         local professions = {}
         for _, profession in ipairs(info.professions) do
-            if type(profession) == "table" and profession.name then
-                table.insert(professions, { name = profession.name, level = tonumber(profession.level) or 0 })
-            elseif type(profession) == "string" then
-                table.insert(professions, { name = profession, level = 0 })
+            local name, level = profession, nil
+            if type(profession) == "table" then name, level = profession.name, tonumber(profession.level) end
+            if type(name) == "string" and name ~= "" then
+                if not level or level == 0 then level = known[name] or 0 end
+                table.insert(professions, { name = name, level = level })
             end
         end
         self.professions = professions
