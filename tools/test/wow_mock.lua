@@ -150,8 +150,9 @@ DEFAULT_CHAT_FRAME = {
 
 MOCK.frames = {}
 
-local function NewFrame(frameType, name, parent)
-    local frame = { frameType = frameType, name = name, parent = parent, points = {}, scripts = {}, events = {} }
+local NewFrame
+function NewFrame(frameType, name, parent)
+    local frame = { frameType = frameType, name = name, parent = parent, points = {}, scripts = {}, events = {}, hooked = {} }
     function frame:SetPoint(point, relativeTo, relativePoint, x, y)
         table.insert(self.points, {
             point = point,
@@ -170,6 +171,9 @@ local function NewFrame(frameType, name, parent)
     function frame:Show() self.shown = true end
     function frame:Hide() self.shown = false end
     function frame:SetText(text) self.text = text end
+    function frame:SetShown(shown) self.shown = shown and true or false end
+    function frame:CreateTexture() return NewFrame("Texture") end
+    function frame:HookScript(script, fn) self.hooked[script] = fn end
     setmetatable(frame, { __index = function() return function() end end })
     if name then _G[name] = frame end
     table.insert(MOCK.frames, frame)
@@ -179,6 +183,14 @@ end
 CharacterFrame = NewFrame("Frame", "CharacterFrame")
 CharacterFrameTab5 = NewFrame("Button", "CharacterFrameTab5")
 GameTooltip = NewFrame("GameTooltip", "GameTooltip")
+Minimap = NewFrame("Frame", "Minimap")
+function Minimap:GetWidth() return 140 end
+
+-- The minimap's addon drop-down exists on Forever's (retail) client, not on the classic ones.
+if flavor == "forever" then
+    AddonCompartmentFrame = { registered = {} }
+    function AddonCompartmentFrame:RegisterAddon(info) table.insert(self.registered, info) end
+end
 
 local function FontStrings(lines)
     local regions = {}
@@ -686,6 +698,30 @@ function MOCK.RunScenario(root, files)
     Section("Comms", Serialize(addon.comms))
     Section("Chat commands", Serialize(addon.commands))
     Section("Character pane button", Serialize(WSECharacterFrameButton.points))
+
+    -- Minimap button and addon drop-down: a left click opens the window, the option hides the button.
+    local clicks = {}
+    local openWindow = addon.OpenWindow
+    addon.OpenWindow = function(_, input) table.insert(clicks, input or "window") end
+    WSEMinimapButton.scripts.OnClick(WSEMinimapButton, "LeftButton")
+    WSEMinimapButton.scripts.OnClick(WSEMinimapButton, "RightButton")
+    local menu = {}
+    for _, info in ipairs(AddonCompartmentFrame and AddonCompartmentFrame.registered or {}) do
+        info.func(nil, { buttonName = "RightButton" })
+        table.insert(menu, { text = info.text, icon = info.icon })
+    end
+    addon.OpenWindow = openWindow
+    local shownBefore = WSEMinimapButton.shown
+    addon.db.profile.minimapButton.show = false
+    Env.MinimapUI:Update()
+    Section("Minimap", Serialize({
+        points = WSEMinimapButton.points[#WSEMinimapButton.points],
+        shown = shownBefore,
+        shownAfterOptionOff = WSEMinimapButton.shown,
+        clicks = clicks,
+        addonMenu = menu,
+    }))
+    addon.db.profile.minimapButton.show = true
 
     MOCK.class, MOCK.tree = REPRESENTATIVE_CLASS[flavor], 2
     addon:CreateWindow(true, false)

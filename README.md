@@ -34,7 +34,8 @@ The aim for this project is to have an addon to export your character's gear, en
 - Batch: Export Bag Items, so the sim can use the gear in your bags
 - Saved Data tab: max level characters are saved automatically when they change (up to 20), auto-save can be turned off
 - Inspect export with shared professions (Mists of Pandaria Classic)
-- Character panel button (can be hidden in the options)
+- Minimap button (drag it around the edge) and an entry in the minimap's addon drop-down where the client has one: click opens the exporter, right-click the options
+- Character panel button, minimap button and addon drop-down entry can each be turned off in the options
 - WoW Forever: About tab, and `WowSimsExporter:ExportGear(items, info)` for WoWSims Gear Sync, which opens the window with a gear set (and optionally another character's name, level, race, talents and professions) without equipping anything
 - English, Simplified Chinese and Traditional Chinese
 
