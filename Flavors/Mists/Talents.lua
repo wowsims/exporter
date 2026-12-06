@@ -18,7 +18,8 @@ function Env.CreateMistsTalentString(isInspect)
                 tier = row,
                 column = column,
             })
-            if talentInfo.selected then
+            -- GetTalentInfo can return nil (inspect data not in yet, an empty spec group): count it as unselected.
+            if talentInfo and talentInfo.selected then
                 found = true
                 table.insert(talents, tostring(column))
                 break
