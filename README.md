@@ -20,15 +20,24 @@ please use curseforge if you can as it helps support my programming endeavors!
 
 **To use the addon**
 
-    /wse - will open up the options window - *wip* changes do nothing atm
-    /wse open - will open the exporter window.
+    /wse - will open the exporter window.
+    /wse options - will open the options (character panel button, startup message, profiles).
     /wse export will open the exporter window, generate the data, and have the data ready and highlighted for you to CTRL+C
 
 If you change your gear, talents, enchants, glyphs or runes, you can either rerun `/wse export` if you closed the window and the data will be updated. or just click the `Generate Data` button.
 
 
 # INFO
-The aim for this project is to have an addon to export your characters gear, enchants, talents, and runes to wowsims.github.io.
+The aim for this project is to have an addon to export your character's gear, enchants, gems, talents, glyphs, runes and professions to https://www.wowsims.com/.
+
+- Exporter window with a link to your spec's page on the sim
+- Batch: Export Bag Items, so the sim can use the gear in your bags
+- Saved Data tab: max level characters are saved automatically when they change (up to 20), auto-save can be turned off
+- Inspect export with shared professions (Mists of Pandaria Classic)
+- Minimap button (drag it around the edge) and an entry in the minimap's addon drop-down where the client has one: click opens the exporter, right-click the options
+- Character panel button, minimap button and addon drop-down entry can each be turned off in the options
+- WoW Forever: About tab, and `WowSimsExporter:ExportGear(items, info)` for WoWSims Gear Sync, which opens the window with a gear set (and optionally another character's name, level, race, talents and professions) without equipping anything
+- English, Simplified Chinese and Traditional Chinese
 
 
 # CONTRIBUTING

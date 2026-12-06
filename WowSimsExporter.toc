@@ -4,6 +4,7 @@
 ## Interface: 50504, 50503, 40402, 38002, 38001, 20506, 20505, 11509, 11508, 16001
 ## Notes: This is an exporter written to quickly export your character to https://www.wowsims.com/ for simulations.
 ## SavedVariables: WSEDB
+## IconTexture: Interface\AddOns\WowSimsExporter\Skins\wowsims
 ## OptionalDeps: Ace3
 ## X-Curse-Project-ID: 590920
 ## X-Wago-ID: aN0Y936j
@@ -54,4 +55,5 @@ ExportStructures/ItemSpec.lua
 ExportStructures/EquipmentSpec.lua
 ExportStructures/Character.lua
 UI.lua
+Minimap.lua
 WowSimsExporter.lua

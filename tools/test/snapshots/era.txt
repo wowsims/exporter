@@ -30,6 +30,24 @@
   }
 ]
 
+## Minimap
+{
+  "addonMenu": {},
+  "clicks": [
+    "window",
+    "options"
+  ],
+  "points": {
+    "point": "CENTER",
+    "relativePoint": "CENTER",
+    "relativeTo": "Minimap",
+    "x": -70.476946558943,
+    "y": -25.651510749425
+  },
+  "shown": true,
+  "shownAfterOptionOff": false
+}
+
 ## Export: DRUID tree 2
 {
   "classIsSupported": true,

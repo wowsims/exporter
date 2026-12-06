@@ -95,6 +95,9 @@
     <Content Include="UI.lua">
       <SubType>Code</SubType>
     </Content>
+    <Content Include="Minimap.lua">
+      <SubType>Code</SubType>
+    </Content>
     <Content Include="WowSimsExporter.lua">
       <SubType>Code</SubType>
     </Content>

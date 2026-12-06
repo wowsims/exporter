@@ -31,6 +31,30 @@
   }
 ]
 
+## Minimap
+{
+  "addonMenu": [
+    {
+      "icon": "Interface\\AddOns\\WowSimsExporter\\Skins\\wowsims.tga",
+      "text": "WowSims Exporter"
+    }
+  ],
+  "clicks": [
+    "window",
+    "options",
+    "options"
+  ],
+  "points": {
+    "point": "CENTER",
+    "relativePoint": "CENTER",
+    "relativeTo": "Minimap",
+    "x": -70.476946558943,
+    "y": -25.651510749425
+  },
+  "shown": true,
+  "shownAfterOptionOff": false
+}
+
 ## Export: MAGE tree 2
 {
   "classIsSupported": true,

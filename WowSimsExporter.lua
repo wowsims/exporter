@@ -80,6 +80,34 @@ local options = {
             order = 3,
             width = "double",
         },
+        showMinimapButton = {
+            type = "toggle",
+            name = L["Show Minimap Button"],
+            desc = L["Show the WowSims button on the edge of the minimap."],
+            get = function(info)
+                return WowSimsExporter.db.profile.minimapButton.show ~= false
+            end,
+            set = function(info, value)
+                WowSimsExporter.db.profile.minimapButton.show = value
+                Env.MinimapUI:Update()
+            end,
+            order = 4,
+            width = "double",
+        },
+        showInAddonMenu = {
+            type = "toggle",
+            name = L["Show in the Addon Menu"],
+            desc = L["Add WowSims Exporter to the addon drop-down menu by the minimap. Turning it off takes effect after a /reload."],
+            hidden = function() return not AddonCompartmentFrame end,
+            get = function(info)
+                return WowSimsExporter.db.profile.addonMenu ~= false
+            end,
+            set = function(info, value)
+                WowSimsExporter.db.profile.addonMenu = value
+            end,
+            order = 5,
+            width = "double",
+        },
     },
     
 }
@@ -149,6 +177,11 @@ function WowSimsExporter:OnInitialize()
     if showButton == nil then showButton = true end
 
     Env.UI:CreateCharacterPanelButton(options.args.openExporterButton.func, showButton)
+
+    -- Minimap button and the minimap's addon drop-down: click opens the exporter, right-click the options.
+    Env.MinimapUI:Init(self.db.profile.minimapButton, self.db.profile.addonMenu ~= false, function(mouse)
+        if mouse == "RightButton" then self:OpenWindow("options") else self:OpenWindow() end
+    end)
 
     if self.db.profile.showStartupMessage ~= false then
         self:Print(L["%s %s Initialized. Commands:"]:format(addonName, Env.VERSION) .. "\n" ..

@@ -25,6 +25,8 @@ SavedDataManager.defaults = {
     autoSaveEnabled = true, -- Enable automatic saving on character changes
     showAutoSaveMessages = false, -- Show messages when auto-saving
     showStartupMessage = true, -- Show the initialization message when the addon loads
+    minimapButton = { show = true, angle = 200 }, -- The minimap button (Minimap.lua)
+    addonMenu = true, -- Entry in the minimap's addon drop-down, on clients that have one
 }
 
 -- Initialize the SavedDataManager with a database reference
