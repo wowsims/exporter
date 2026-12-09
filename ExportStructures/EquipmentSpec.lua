@@ -86,8 +86,32 @@ function Env.IsBankOpen()
     return BankFrame ~= nil and BankFrame:IsShown()
 end
 
+---The character's bank container IDs for this client.
+---@return integer[]
+local function GetBankContainerIds()
+    local ids = {}
+    if NUM_BANKBAGSLOTS then
+        -- Classic-style clients: the main bank container plus bank bags after the carried bags.
+        table.insert(ids, BANK_CONTAINER)
+        for bankBag = NUM_BAG_SLOTS + 1, NUM_BAG_SLOTS + NUM_BANKBAGSLOTS do
+            table.insert(ids, bankBag)
+        end
+    elseif Enum and Enum.BagIndex then
+        -- Modern clients (Forever): bank containers are enumerated in Enum.BagIndex, with
+        -- names varying by client version. Nonexistent containers report 0 slots, so extras
+        -- from older enum layouts are harmless.
+        for key, bagId in pairs(Enum.BagIndex) do
+            if key == "Bank" or key:find("^BankBag_") or key:find("^CharacterBankTab_") then
+                table.insert(ids, bagId)
+            end
+        end
+        table.sort(ids)
+    end
+    return ids
+end
+
 ---Build the list of container IDs to scan: backpack and equipped bags,
----plus the main bank window and bank bags when the bank is open.
+---plus the bank containers when the bank is open.
 ---@return integer[]
 local function GetScannableContainerIds()
     local ids = {}
@@ -95,9 +119,8 @@ local function GetScannableContainerIds()
         table.insert(ids, bagId)
     end
     if Env.IsBankOpen() then
-        table.insert(ids, BANK_CONTAINER)
-        for bankBag = NUM_BAG_SLOTS + 1, NUM_BAG_SLOTS + NUM_BANKBAGSLOTS do
-            table.insert(ids, bankBag)
+        for _, bagId in ipairs(GetBankContainerIds()) do
+            table.insert(ids, bagId)
         end
     end
     return ids
