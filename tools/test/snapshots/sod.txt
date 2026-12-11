@@ -230,4 +230,4 @@ WowSimsExporter test-version Initialized. Commands:
 Auto-save: ENABLED
 |cff008000Credits go to test-authors|r
 Character data saved for Tester-TestRealm
-chat: [|cffFFFF00WowSimsExporter|r] Exported 3 items from bags.
+chat: [|cffFFFF00WowSimsExporter|r] Exported 3 items from bags. Open your bank first to include bank items.

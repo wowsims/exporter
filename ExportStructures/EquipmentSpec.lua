@@ -79,19 +79,68 @@ function EquipmentSpecMeta:GetItemInSlot(slotId)
     return self.items[itemIndexBySlot[slotId]]
 end
 
----Fill items with items from bag. Valid items are filtered by
----the Env.TreatItemAsPossibleUpgrade(itemLink) function.
+---Returns true if the bank window is currently open, meaning bank
+---container contents are available to C_Container queries.
+---@return boolean
+function Env.IsBankOpen()
+    return BankFrame ~= nil and BankFrame:IsShown()
+end
+
+---The character's bank container IDs for this client.
+---@return integer[]
+local function GetBankContainerIds()
+    local ids = {}
+    if NUM_BANKBAGSLOTS then
+        -- Classic-style clients: the main bank container plus bank bags after the carried bags.
+        table.insert(ids, BANK_CONTAINER)
+        for bankBag = NUM_BAG_SLOTS + 1, NUM_BAG_SLOTS + NUM_BANKBAGSLOTS do
+            table.insert(ids, bankBag)
+        end
+    elseif Enum and Enum.BagIndex then
+        -- Modern clients (Forever): bank containers are enumerated in Enum.BagIndex, with
+        -- names varying by client version. Nonexistent containers report 0 slots, so extras
+        -- from older enum layouts are harmless.
+        for key, bagId in pairs(Enum.BagIndex) do
+            if key == "Bank" or key:find("^BankBag_") or key:find("^CharacterBankTab_") then
+                table.insert(ids, bagId)
+            end
+        end
+        table.sort(ids)
+    end
+    return ids
+end
+
+---Build the list of container IDs to scan: backpack and equipped bags,
+---plus the bank containers when the bank is open.
+---@return integer[]
+local function GetScannableContainerIds()
+    local ids = {}
+    for bagId = 0, NUM_BAG_SLOTS do
+        table.insert(ids, bagId)
+    end
+    if Env.IsBankOpen() then
+        for _, bagId in ipairs(GetBankContainerIds()) do
+            table.insert(ids, bagId)
+        end
+    end
+    return ids
+end
+
+---Fill items with items from bags (and the bank, if it is open).
+---Valid items are filtered by the Env.TreatItemAsPossibleUpgrade(itemLink) function.
 function EquipmentSpecMeta:FillFromBagItems()
     local GetContainerNumSlots = C_Container.GetContainerNumSlots
     local GetContainerItemLink = C_Container.GetContainerItemLink
     self:Reset()
-    for bagId = 0, NUM_BAG_SLOTS do
-        for slotId = 1, GetContainerNumSlots(bagId) do
+    for _, bagId in ipairs(GetScannableContainerIds()) do
+        local isBank = bagId < 0 or bagId > NUM_BAG_SLOTS
+        for slotId = 1, GetContainerNumSlots(bagId) or 0 do
             local itemLink = GetContainerItemLink(bagId, slotId)
             if itemLink and Env.TreatItemAsPossibleUpgrade(itemLink) then
                 local itemSpec = Env.CreateItemSpec()
                 itemSpec:FillFromItemLink(itemLink)
-                if Env.Flavor.DecorateBagItem then
+                -- Rune engravings can only be read from carried bags, not bank containers.
+                if Env.Flavor.DecorateBagItem and not isBank then
                     Env.Flavor.DecorateBagItem(itemSpec, bagId, slotId)
                 end
                 table.insert(self.items, itemSpec)

@@ -247,8 +247,13 @@ end
 local function GenerateOutputBags()
     local equipmentSpecBags = Env.CreateEquipmentSpec()
     equipmentSpecBags:FillFromBagItems()
-    DEFAULT_CHAT_FRAME:AddMessage("[|cffFFFF00WowSimsExporter|r] " .. L["Exported %d items from bags."]:format(#
-        equipmentSpecBags.items))
+    if Env.IsBankOpen() then
+        DEFAULT_CHAT_FRAME:AddMessage("[|cffFFFF00WowSimsExporter|r] " .. L["Exported %d items from bags and bank."]:format(#
+            equipmentSpecBags.items))
+    else
+        DEFAULT_CHAT_FRAME:AddMessage("[|cffFFFF00WowSimsExporter|r] " .. L["Exported %d items from bags."]:format(#
+            equipmentSpecBags.items) .. " " .. L["Open your bank first to include bank items."])
+    end
     return Env.JSONEncode(equipmentSpecBags)
 end
 
