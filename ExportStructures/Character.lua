@@ -21,6 +21,19 @@ local CharacterMeta = {
 }
 CharacterMeta.__index = CharacterMeta
 
+-- Another addon may pass a profession as the game shows it, in the game's language. The sim reads
+-- English names and rejects the whole import over one it can't read, so a name that is neither a
+-- profession in the game's language nor in English (a secondary skill such as Cooking) gives nil.
+local function englishProfessionName(name)
+    if type(name) ~= "string" or name == "" then return nil end
+    local localized = Env.professionNames[name]
+    if localized then return localized.engName end
+    for _, engName in pairs(Env.professionEngNameBySkillLine) do
+        if engName == name then return name end
+    end
+    return nil
+end
+
 -- WoW Forever's Skyborne: the sim has one race per faction, "High Order Skyborne" (Alliance) and
 -- "Windshaper Skyborne" (Horde). The game may report just "Skyborne", so pick by faction.
 local function getForeverSkyborneRace(englishRace, localizedRace, faction)
@@ -144,7 +157,8 @@ function CharacterMeta:ApplyInfo(info)
         for _, profession in ipairs(info.professions) do
             local name, level = profession, nil
             if type(profession) == "table" then name, level = profession.name, tonumber(profession.level) end
-            if type(name) == "string" and name ~= "" then
+            name = englishProfessionName(name)
+            if name then
                 if not level or level == 0 then level = known[name] or 0 end
                 table.insert(professions, { name = name, level = level })
             end

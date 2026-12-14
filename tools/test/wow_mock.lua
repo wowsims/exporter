@@ -374,6 +374,14 @@ local SKILL_LINE_NAMES = {
     [186] = "Mining", [197] = "Tailoring", [202] = "Engineering", [333] = "Enchanting",
     [393] = "Skinning", [755] = "Jewelcrafting", [773] = "Inscription",
 }
+-- The Forever client plays in Brazilian Portuguese, so the export can't pass the names it shows.
+if flavor == "forever" then
+    SKILL_LINE_NAMES = {
+        [164] = "Ferraria", [165] = "Couraria", [171] = "Alquimia", [182] = "Herborismo",
+        [186] = "Mineração", [197] = "Alfaiataria", [202] = "Engenharia", [333] = "Encantamento",
+        [393] = "Esfolamento", [755] = "Joalheria", [773] = "Escrivania",
+    }
+end
 
 C_TradeSkillUI = {
     -- Wrath's client has no display name for Jewelcrafting and Inscription; the addon adds them itself.
@@ -400,8 +408,8 @@ else
     function GetProfessions() return 1, 2, nil, 4, 5 end
     function GetProfessionInfo(index)
         local professions = {
-            [1] = { "Enchanting", 0, 290, 300, 0, 0, 333 },
-            [2] = { "Herbalism", 0, 300, 300, 0, 0, 182 },
+            [1] = { SKILL_LINE_NAMES[333], 0, 290, 300, 0, 0, 333 },
+            [2] = { SKILL_LINE_NAMES[182], 0, 300, 300, 0, 0, 182 },
         }
         return table.unpack(professions[index])
     end
@@ -763,6 +771,17 @@ function MOCK.RunScenario(root, files)
             C_ClassTalents = nil
         end
         C_SpecializationInfo.GetCombatConfigIDForSpecGroup = GetCombatConfigIDForSpecGroup
+
+        -- WoWSims Gear Sync exports a saved set with the professions the game showed: names in the
+        -- game's language, maybe with no level, and secondary skills the sim has no use for. A plan
+        -- from wowsims.com names them in English.
+        MOCK.class, MOCK.tree = REPRESENTATIVE_CLASS[flavor], 2
+        addon:ExportGear({ [INVSLOT_HEAD] = { id = 1001 } }, {
+            professions = { "Encantamento", { name = "Herborismo", level = 0 }, { name = "Culinária", level = 31 } },
+        })
+        Section("Gear export, professions in the game's language", JSON(window.output))
+        addon:ExportGear({ [INVSLOT_HEAD] = { id = 1001 } }, { professions = { "Mining", "Enchanting" } })
+        Section("Gear export, professions from a wowsims.com plan", JSON(window.output))
     end
 
     local matrix = {}
