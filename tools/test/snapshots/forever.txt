@@ -337,6 +337,72 @@
   "version": "test-version"
 }
 
+## Gear export, professions in the game's language
+{
+  "class": "mage",
+  "flavor": "forever",
+  "gear": {
+    "items": [
+      {
+        "enchant": 0,
+        "id": 1001
+      }
+    ]
+  },
+  "id": "Player-1-00000001",
+  "level": 60,
+  "name": "Tester TestRealm",
+  "professions": [
+    {
+      "level": 290,
+      "name": "Enchanting"
+    },
+    {
+      "level": 300,
+      "name": "Herbalism"
+    }
+  ],
+  "race": "NightElf",
+  "realm": "TestRealm",
+  "spec": "fire",
+  "talents": "2-5-2",
+  "unit": "player",
+  "version": "test-version"
+}
+
+## Gear export, professions from a wowsims.com plan
+{
+  "class": "mage",
+  "flavor": "forever",
+  "gear": {
+    "items": [
+      {
+        "enchant": 0,
+        "id": 1001
+      }
+    ]
+  },
+  "id": "Player-1-00000001",
+  "level": 60,
+  "name": "Tester TestRealm",
+  "professions": [
+    {
+      "level": 0,
+      "name": "Mining"
+    },
+    {
+      "level": 290,
+      "name": "Enchanting"
+    }
+  ],
+  "race": "NightElf",
+  "realm": "TestRealm",
+  "spec": "fire",
+  "talents": "2-5-2",
+  "unit": "player",
+  "version": "test-version"
+}
+
 ## Spec matrix
 WARRIOR 1: supported=true spec=arms link=https://www.wowsims.com/forever/warrior/dps
 WARRIOR 2: supported=true spec=fury link=https://www.wowsims.com/forever/warrior/dps
