@@ -13,7 +13,7 @@ Env.RegisterLocale("zhCN", {
 在模拟器页面右上角找到“Import”（导入）按钮，点击后选择“Addon”标签页，将数据粘贴
 到输入框中，然后点击“Import”。
 
-要模拟背包中的物品，请点击下方的“组合：导出背包物品”。在模拟器中依次选择“Upgrades”（升级）、“Combinations”（装备）、
+要模拟背包中的物品，请点击下方的“组合”按钮。在模拟器中依次选择“Upgrades”（升级）、“Combinations”（装备）、
 “Import From Bags”（从背包导入），然后将数据粘贴到其中。
 
 ]],

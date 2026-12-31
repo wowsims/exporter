@@ -12,7 +12,7 @@ Env.RegisterLocale("zhTW", {
 在模擬器頁面右上角找到「Import」（匯入）按鈕，點擊後選擇「Addon」分頁，將資料貼入
 輸入框中，然後點擊「Import」。
 
-若要模擬背包中的物品，請點擊下方的「組合：匯出背包物品」。在模擬器中依序選擇「Upgrades」（升級）、「Combinations」（組合）、
+若要模擬背包中的物品，請點擊下方的「組合」按鈕。在模擬器中依序選擇「Upgrades」（升級）、「Combinations」（組合）、
 「Import From Bags」（從背包匯入），然後將資料貼入其中。
 
 ]],
