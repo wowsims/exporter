@@ -12,14 +12,31 @@ Env.RegisterLocale("zhTW", {
 在模擬器頁面右上角找到「Import」（匯入）按鈕，點擊後選擇「Addon」分頁，將資料貼入
 輸入框中，然後點擊「Import」。
 
+若要模擬背包中的物品，請點擊下方的「組合：匯出背包物品」。在模擬器中依序選擇「Upgrades」（升級）、「Combinations」（組合）、
+「Import From Bags」（從背包匯入），然後將資料貼入其中。
+
 ]],
     ["Click to copy: %s"] = "點擊複製：%s",
     ["International site - click to copy: %s"] = "國際版（點擊複製）：%s",
     ["China site - click to copy: %s"] = "中國版（點擊複製）：%s",
     ["Generate Data (Equipped Only)"] = "產生資料（僅已裝備）",
-    ["Batch: Export Bag Items"] = "批次：匯出背包物品",
+    ["Combinations: Export Bag Items"] = "組合：匯出背包物品",
     ["Copy and paste into the websites importer!"] = "複製並貼上至網站的匯入框中！",
     ["Data Generated!"] = "資料已產生！",
+    ["About"] = "關於",
+    ["Exports your character so you can sim it on wowsims.com."] = "匯出您的角色，以便在 wowsims.com 上進行模擬。",
+    ["Links"] = "連結",
+    ["Click a link to copy it."] = "點擊連結即可複製。",
+    ["The simulator"] = "模擬器",
+    ["Source code and bug reports (GitHub)"] = "原始碼與問題回報（GitHub）",
+    ["Chat with us (WowSims Discord)"] = "與我們交流（WowSims Discord）",
+    ["Commands"] = "指令",
+    ["/wse options - Open settings"] = "/wse options - 開啟設定",
+    ["Made by"] = "作者",
+    ["WoWSims Gear Sync"] = "WoWSims Gear Sync",
+    ["Not installed. It's optional: the exporter works the same without it."] = "未安裝。此插件為選用：沒有它，匯出器也能正常使用。",
+    ["Open WoWSims Gear Sync"] = "開啟 WoWSims Gear Sync",
+    ["Companion addon: WoWSims Gear Sync brings the gear you plan on the site back into the game (gear sets, equip, what you still need)."] = "配套插件：WoWSims Gear Sync 可將您在網站上規劃的裝備帶回遊戲（裝備方案、換裝、仍缺少的物品）。",
     ["WSE Copy Dialog"] = "WSE 複製視窗",
     ["Use CTRL+C to copy link"] = "按 CTRL+C 複製連結",
     ["Saved Character Data Management"] = "已儲存角色資料管理",
@@ -54,6 +71,8 @@ Env.RegisterLocale("zhTW", {
     ["Credits go to %s"] = "作者：%s",
     ["WARNING: Sim does not support your game version! Supported versions are:"] = "警告：模擬器不支援你的遊戲版本！支援的版本有：",
     ["Exported %d items from bags."] = "已從背包匯出 %d 件物品。",
+    ["Exported %d items from bags and bank."] = "已從背包和銀行匯出 %d 件物品。",
+    ["Open your bank first to include bank items."] = "如需包含銀行物品，請先開啟銀行。",
     ["Auto-save enabled."] = "自動儲存已啟用。",
     ["Auto-save disabled."] = "自動儲存已停用。",
     ["Auto-save messages enabled."] = "自動儲存訊息已啟用。",
