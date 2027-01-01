@@ -15,6 +15,9 @@ To upload your character to the simulator, click on the url below that leads to 
 You will find an Import button on the top right of the simulator named "Import". Click that and select the "Addon" tab, paste the data
 into the provided box and click "Import"
 
+To sim the items in your bags, use the "Combinations" button below. On the simulator, select "Upgrades", then "Combinations",
+then "Import From Bags", and paste the data there.
+
 ]],
     ["Click to copy: %s"] = true,
     ["About"] = true,
@@ -34,7 +37,7 @@ into the provided box and click "Import"
     ["International site - click to copy: %s"] = true,
     ["China site - click to copy: %s"] = true,
     ["Generate Data (Equipped Only)"] = true,
-    ["Batch: Export Bag Items"] = true,
+    ["Combinations: Export Bag Items"] = true,
     ["Copy and paste into the websites importer!"] = true,
     ["Data Generated!"] = true,
 

@@ -122,7 +122,7 @@ function UI:CreateMainWindow(classIsSupported, simLink, cnSimLink)
         container:AddChild(button)
 
         local extraButton = AceGUI:Create("Button")
-        extraButton:SetText(L["Batch: Export Bag Items"])
+        extraButton:SetText(L["Combinations: Export Bag Items"])
         extraButton:SetWidth(300)
         extraButton:SetCallback("OnClick", function()
             if _outputGeneratorBags then

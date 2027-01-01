@@ -31,13 +31,13 @@ If you change your gear, talents, enchants, glyphs or runes, you can either reru
 The aim for this project is to have an addon to export your character's gear, enchants, gems, talents, glyphs, runes and professions to https://www.wowsims.com/.
 
 - Exporter window with a link to your spec's page on the sim
-- Batch: Export Bag Items, so the sim can use the gear in your bags
+- Combinations: Export Bag Items, so the sim can use the gear in your bags
 - Saved Data tab: max level characters are saved automatically when they change (up to 20), auto-save can be turned off
 - Inspect export with shared professions (Mists of Pandaria Classic)
 - Minimap button (drag it around the edge) and an entry in the minimap's addon drop-down where the client has one: click opens the exporter, right-click the options
 - Character panel button, minimap button and addon drop-down entry can each be turned off in the options
 - WoW Forever: About tab, and `WowSimsExporter:ExportGear(items, info)` for WoWSims Gear Sync, which opens the window with a gear set (and optionally another character's name, level, race, talents and professions) without equipping anything
-- English, Simplified Chinese and Traditional Chinese
+- English, Russian, Simplified Chinese and Traditional Chinese
 
 
 # CONTRIBUTING
